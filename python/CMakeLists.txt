@@ -1,9 +1,18 @@
 set(PYPKG_DIR "${CMAKE_CURRENT_BINARY_DIR}/pyscancontext")
 
 pybind11_add_module(pyscancontext wrapper.cpp)
-target_link_libraries(pyscancontext PUBLIC Scancontext::scancontext)
+target_link_libraries(pyscancontext PRIVATE Scancontext::scancontext)
+
+set_target_properties(pyscancontext PROPERTIES
+  BUILD_RPATH "${CMAKE_BINARY_DIR}/scancontext"
+  INSTALL_RPATH "$ORIGIN/../../scancontext"
+)
+
+
 set_target_properties(pyscancontext PROPERTIES OUTPUT_NAME "pyscancontext")
 set_target_properties(pyscancontext PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${PYPKG_DIR}")
+target_link_libraries(pyscancontext PUBLIC Eigen3::Eigen)
+target_include_directories(pyscancontext PRIVATE ${EIGEN3_INCLUDE_DIR})
 
 # https://github.com/pybind/pybind11/issues/1818
 if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")

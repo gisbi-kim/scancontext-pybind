@@ -134,8 +134,8 @@ std::pair<double, int> SCManager::distanceBtnScanContext( MatrixXd &_sc1, Matrix
 
 
 // MatrixXd SCManager::makeScancontext( pcl::PointCloud<SCPointType> & _scan_down )
-MatrixXd SCManager::makeScancontext( Eigen::MatrixX3d & _scan_down )
-{
+MatrixXd SCManager::makeScancontext( const Eigen::MatrixX3d & _scan_down )
+{   
     const int NO_POINT = -1000;
     MatrixXd desc = NO_POINT * MatrixXd::Ones(PC_NUM_RING, PC_NUM_SECTOR);
 
@@ -264,7 +264,7 @@ std::tuple<int, double, double> SCManager::detectLoopClosureID ( void )
 
     nanoflann::KNNResultSet<float> knnsearch_result( NUM_CANDIDATES_FROM_TREE );
     knnsearch_result.init( &candidate_indexes[0], &out_dists_sqr[0] );
-    polarcontext_tree_->index->findNeighbors( knnsearch_result, &curr_key[0] /* query */, nanoflann::SearchParams(10) ); 
+    polarcontext_tree_->index->findNeighbors( knnsearch_result, &curr_key[0] /* query */, nanoflann::SearchParameters(10) ); 
 
     // step 2: pairwise distance (find optimal columnwise best-fit using cosine distance)
     for ( int candidate_iter_idx = 0; candidate_iter_idx < NUM_CANDIDATES_FROM_TREE; candidate_iter_idx++ )
