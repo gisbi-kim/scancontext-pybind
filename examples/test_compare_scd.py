@@ -22,11 +22,10 @@ def read_bin(bin_path):
 
 def bin2scd(filepath, voxel_size=0.5):
     xyz = read_bin(filepath)
-    print( f" The poitn cloud {filepath} is loaded." )
     pcd = o3d.geometry.PointCloud()
     pcd.points = o3d.utility.Vector3dVector(xyz)
     pcd_down = pcd.voxel_down_sample(voxel_size=voxel_size)
-    xyz_down = np.asarray(pcd_down.points)
+    xyz_down = np.asarray(pcd_down.points, dtype=np.float64, order='C')
     scd = scm.make_scancontext(xyz_down)
     return scd 
 

@@ -15,6 +15,14 @@
 
 #include "KDTreeVectorOfVectorsAdaptor.h"
 
+#pragma once
+
+#if defined _WIN32 || defined __CYGWIN__
+  #define SC_EXPORT __declspec(dllexport)
+#else
+  #define SC_EXPORT __attribute__ ((visibility ("default")))
+#endif
+
 using namespace Eigen;
 using namespace nanoflann;
 
@@ -39,12 +47,12 @@ float xy2theta( const float & _x, const float & _y );
 MatrixXd circshift( MatrixXd &_mat, int _num_shift );
 std::vector<float> eig2stdvec( MatrixXd _eigmat );
 
-class SCManager
+class SC_EXPORT SCManager
 {
 public: 
     SCManager( ) = default; // reserving data space (of std::vector) could be considered. but the descriptor is lightweight so don't care.
 
-    Eigen::MatrixXd makeScancontext( Eigen::MatrixX3d & _scan_down );
+    Eigen::MatrixXd makeScancontext( const Eigen::MatrixX3d & _scan_down );
     Eigen::MatrixXd makeRingkeyFromScancontext( Eigen::MatrixXd &_desc );
     Eigen::MatrixXd makeSectorkeyFromScancontext( Eigen::MatrixXd &_desc );
 
